@@ -1,277 +1,195 @@
-// components/AboutSection.tsx
-"use client";
-
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-
+import Image from "next/image";
 import {
-  FaHtml5, FaCss3Alt, FaJs, FaReact, FaGitAlt,
-  FaFigma, FaFire
-} from 'react-icons/fa';
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaReact,
+  FaGitAlt,
+  FaFigma,
+  FaFire,
+} from "react-icons/fa";
 import {
-  SiTypescript, SiNextdotjs, SiTailwindcss,
-  SiVercel, SiFramer, SiNodedotjs, SiExpress, SiMongodb
-} from 'react-icons/si';
+  SiTypescript,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiVercel,
+  SiFramer,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
+  SiPython,
+  SiDjango,
+  SiPrisma,
+  SiSupabase,
+  SiMysql,
+} from "react-icons/si";
+import { FiArrowUpRight } from "react-icons/fi";
 
-// Define the motion component for the anchor tag to suppress prop warnings
-const MotionAnchor = motion.a;
+const techStack = [
+  { icon: <FaHtml5 />, name: "HTML5", color: "text-orange-600" },
+  { icon: <FaCss3Alt />, name: "CSS3", color: "text-blue-600" },
+  { icon: <FaJs />, name: "JavaScript", color: "text-yellow-500" },
+  { icon: <SiTypescript />, name: "TypeScript", color: "text-blue-600" },
+  { icon: <FaReact />, name: "React", color: "text-cyan-600" },
+  { icon: <SiNextdotjs />, name: "Next.js", color: "text-[#25231f]" },
+  { icon: <SiTailwindcss />, name: "Tailwind", color: "text-teal-600" },
+  { icon: <SiFramer />, name: "Framer", color: "text-pink-600" },
+  { icon: <SiNodedotjs />, name: "Node.js", color: "text-green-700" },
+  { icon: <SiExpress />, name: "Express", color: "text-[#5f5a52]" },
+  { icon: <SiMongodb />, name: "MongoDB", color: "text-emerald-700" },
+  { icon: <FaGitAlt />, name: "Git", color: "text-orange-700" },
+  { icon: <FaFigma />, name: "Figma", color: "text-purple-700" },
+  { icon: <FaFire />, name: "Firebase", color: "text-orange-500" },
+  { icon: <SiVercel />, name: "Vercel", color: "text-[#25231f]" },
+  { icon: <SiPython />, name: "Python", color: "text-blue-700" },
+  { icon: <SiDjango />, name: "Django", color: "text-green-800" },
+  { icon: <SiPrisma />, name: "Prisma", color: "text-[#394c5a]" },
+  { icon: <SiSupabase />, name: "Supabase", color: "text-emerald-600" },
+  { icon: <SiMysql />, name: "MySQL", color: "text-sky-800" },
+];
 
-export default function AboutSection() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-50px" });
+const focusAreas = [
+  {
+    number: "01",
+    title: "Thoughtful interfaces",
+    description: "Responsive, accessible frontends built around the people using them.",
+  },
+  {
+    number: "02",
+    title: "Reliable foundations",
+    description: "APIs, data, and backend features that make the whole product work.",
+  },
+  {
+    number: "03",
+    title: "Ready to go live",
+    description: "A polished finish, tested across screen sizes, with a live link to share.",
+  },
+];
 
-  // Full-stack tech stack
-  const techStack = [
-    { icon: <FaHtml5 />, name: "HTML5", color: "text-orange-500", shadow: "hover:shadow-orange-500/30" },
-    { icon: <FaCss3Alt />, name: "CSS3", color: "text-blue-500", shadow: "hover:shadow-blue-500/30" },
-    { icon: <FaJs />, name: "JavaScript", color: "text-yellow-400", shadow: "hover:shadow-yellow-400/30" },
-    { icon: <SiTypescript />, name: "TypeScript", color: "text-blue-600", shadow: "hover:shadow-blue-600/30" },
-    { icon: <FaReact />, name: "React", color: "text-cyan-400", shadow: "hover:shadow-cyan-400/30" },
-    { icon: <SiNextdotjs />, name: "Next.js", color: "text-white", shadow: "hover:shadow-white/30" },
-    { icon: <SiTailwindcss />, name: "Tailwind", color: "text-teal-400", shadow: "hover:shadow-teal-400/30" },
-    { icon: <SiFramer />, name: "Framer", color: "text-pink-500", shadow: "hover:shadow-pink-500/30" },
-    { icon: <SiNodedotjs />, name: "Node.js", color: "text-green-500", shadow: "hover:shadow-green-500/30" },
-    { icon: <SiExpress />, name: "Express", color: "text-gray-200", shadow: "hover:shadow-gray-300/30" },
-    { icon: <SiMongodb />, name: "MongoDB", color: "text-emerald-500", shadow: "hover:shadow-emerald-500/30" },
-    { icon: <FaGitAlt />, name: "Git", color: "text-orange-600", shadow: "hover:shadow-orange-600/30" },
-    { icon: <FaFigma />, name: "Figma", color: "text-purple-600", shadow: "hover:shadow-purple-600/30" },
-    { icon: <FaFire />, name: "Firebase", color: "text-orange-400", shadow: "hover:shadow-orange-400/30" },
-    { icon: <SiVercel />, name: "Vercel", color: "text-white", shadow: "hover:shadow-white/30" },
-  ];
-
-  // Animation for logo grid
-  // FIX: Applied 'as const' to resolve Framer Motion Variants type mismatch (Error 2322)
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.2
-      }
-    }
-  } as const; 
-
-  // FIX: Applied 'as const' to resolve Framer Motion Variants type mismatch (Error 2322)
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0, scale: 0.8 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      transition: { type: "spring", stiffness: 100, damping: 12 }
-    }
-  } as const; 
+function SkillRow({ items, direction }: { items: typeof techStack; direction: "left" | "right" }) {
+  const renderItems = (copy = false) => (
+    <ul className="skills-marquee-group" aria-hidden={copy || undefined}>
+      {items.map((tech) => (
+        <li key={`${copy ? "copy-" : ""}${tech.name}`} className="skills-marquee-item">
+          <span aria-hidden="true" className={`skills-marquee-icon ${tech.color}`}>{tech.icon}</span>
+          <span className="skills-marquee-name">{tech.name}</span>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
-    <section
-      id="about"
-      ref={sectionRef}
-      className="relative min-h-screen overflow-hidden bg-gradient-to-b from-gray-950 via-black to-gray-950 py-20 px-4 sm:px-6 lg:px-8"
-    >
-      {/* Modern Animated Background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(120,119,198,0.05),transparent_50%)]" />
-        </div>
+    <div className="skills-marquee" aria-label={`${direction === "left" ? "First" : "Second"} row of technologies`}>
+      <div className={`skills-marquee-track skills-marquee-${direction}`}>
+        {renderItems()}
+        <div className="skills-marquee-copy" aria-hidden="true">{renderItems(true)}</div>
       </div>
+    </div>
+  );
+}
 
-      <div className="container mx-auto max-w-6xl relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-20"
-        >
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-white/10 backdrop-blur-sm mb-8">
-            <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full animate-pulse" />
-            <span className="text-sm font-medium text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300 tracking-wide">
-              ABOUT ME
-            </span>
+export default function AboutSection() {
+  const firstRow = techStack.slice(0, 10);
+  const secondRow = techStack.slice(10);
+
+  return (
+    <section id="about" className="relative overflow-hidden bg-[#f5f1e8] px-5 py-20 text-[#25231f] sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-24 h-80 w-80 rounded-full bg-[#e7dfcf]/70 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#e6dced]/60 blur-3xl" />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <header className="mx-auto mb-14 max-w-3xl text-center sm:mb-20">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#5b3d82]/15 bg-white/65 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5b3d82] sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-[#d26b48]" />
+            About me
           </div>
-
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            <span className="text-white">Crafting Digital </span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 animate-gradient-text bg-[length:200%_auto]">
-              Experiences
-            </span>
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-.055em] sm:text-5xl lg:text-6xl">
+            Full-stack, from idea <span className="text-[#5b3d82]">to launch.</span>
           </h2>
-
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed font-light">
-            Building the future with clean code, modern design, and innovative solutions
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6c6860] sm:text-lg sm:leading-8">
+            I design and build useful web experiences, from the interface people see to the systems that power it.
           </p>
-        </motion.div>
+        </header>
 
-        {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-          {/* Left Column - Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-10"
-          >
-            <div className="space-y-6">
-              <h3 className="text-3xl font-bold text-white">
-                Hello, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Dosunmu Victor</span>
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_.82fr] lg:gap-20">
+          <div className="space-y-9">
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[.16em] text-[#9a6f54]">A little about how I work</p>
+              <h3 className="max-w-xl text-2xl font-semibold leading-snug tracking-[-.03em] sm:text-3xl">
+                One developer for the complete product journey.
               </h3>
-
-              <p className="text-gray-300 text-lg leading-relaxed">
-                A passionate <span className="text-cyan-300 font-semibold">Full-Stack Developer</span> specializing in
-                building exceptional digital experiences from frontend to backend. I combine technical
-                expertise with creative vision to deliver solutions that are both beautiful and functional.
+              <p className="mt-4 max-w-xl leading-7 text-[#6c6860]">
+                I&apos;m Dosunmu Victor, a full-stack developer based in Nigeria. I bring clear design and solid engineering together to make websites and web apps that work smoothly on mobile and desktop.
               </p>
             </div>
 
-            {/* Description Blocks */}
-            <div className="space-y-6">
-              {[
-                "With expertise in React, Next.js, Node.js, Express, and MongoDB, I build scalable full-stack applications that deliver outstanding user experiences.",
-                "My approach combines innovative thinking with attention to detail, ensuring every project is performant, maintainable, and production-ready."
-              ].map((text, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.6, delay: 0.4 + idx * 0.2 }}
-                  className="flex items-start gap-4 group"
-                >
-                  <div className="w-2 h-2 mt-3 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 flex-shrink-0 animate-pulse" />
-                  <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300 flex-1">
-                    {text}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Modern Stats */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.8 }}
-              className="grid grid-cols-3 gap-6 my-12"
-            >
-              {[
-                { value: "20+", label: "Projects" },
-                { value: "2+", label: "Years" },
-                { value: "15+", label: "Clients" }
-              ].map((stat) => ( // Removed unused 'idx' variable here as it's not strictly necessary if stat.label is unique
-                <div
-                  key={stat.label}
-                  className="text-center p-6 rounded-2xl bg-gradient-to-b from-white/5 to-white/0 backdrop-blur-sm border border-white/10 hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1"
-                >
-                  <div className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                    {stat.label}
+            <div className="space-y-5">
+              {focusAreas.map((item) => (
+                <div key={item.number} className="flex gap-4 border-t border-[#25231f]/10 pt-5">
+                  <span className="pt-0.5 text-xs font-semibold tracking-wide text-[#9a6f54]">{item.number}</span>
+                  <div>
+                    <h4 className="font-semibold">{item.title}</h4>
+                    <p className="mt-1 text-sm leading-6 text-[#777168]">{item.description}</p>
                   </div>
                 </div>
               ))}
-            </motion.div>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 1 }}
-              className="flex flex-wrap gap-4"
-            >
-              <MotionAnchor // This uses the motion.a component, which correctly handles Framer Motion props on an <a> tag.
-                href="https://drive.google.com/file/d/1UGutRaop1QsSejHBbkGF_l4ykm7LlkAO/view?usp=sharing"
-                download
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-full font-semibold overflow-hidden"
-              >
-                <span className="relative z-10 flex items-center gap-3">
-                  Download CV
-                  <svg className="w-5 h-5 group-hover:translate-y-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v12m0 0l-4-4m4 4l4-4" />
-                  </svg>
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </MotionAnchor>
-
-            </motion.div>
-          </motion.div>
-
-          {/* Right Column - Technical Stack Gallery */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="lg:sticky lg:top-24"
-          >
-            <div className="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl border border-white/10 rounded-3xl p-8 lg:p-10 shadow-2xl shadow-purple-500/10">
-              <div className="space-y-3 mb-10">
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                  Technical Stack
-                </h3>
-                <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full" />
-                <p className="text-gray-400 text-sm mt-2">
-                  Technologies I use to bring ideas to life
-                </p>
-              </div>
-
-              {/* Logo Grid */}
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-5"
-              >
-                {techStack.map((tech) => (
-                  <motion.div
-                    key={tech.name}
-                    variants={itemVariants}
-                    // Added 'as const' to whileHover transition for completeness, though often optional here
-                    whileHover={{ y: -8, scale: 1.1, transition: { type: "spring", stiffness: 400 } as const }} 
-                    className={`flex flex-col items-center justify-center p-5 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 ${tech.shadow}`}
-                  >
-                    <div className={`text-4xl mb-3 ${tech.color}`}>
-                      {tech.icon}
-                    </div>
-                    <span className="text-xs font-medium text-gray-300">
-                      {tech.name}
-                    </span>
-                  </motion.div>
-                ))}
-              </motion.div>
-
-              {/* Stack Description */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={isInView ? { opacity: 1 } : {}}
-                transition={{ duration: 0.6, delay: 1.2 }}
-                className="mt-12 pt-8 border-t border-white/10"
-              >
-                <p className="text-gray-400 text-sm text-center">
-                  Specializing in modern frontend development with a focus on
-                  <span className="text-cyan-300"> performance</span>,
-                  <span className="text-purple-300"> accessibility</span>, and
-                  <span className="text-pink-300"> user experience</span>.
-                </p>
-              </motion.div>
             </div>
-          </motion.div>
+
+            <div className="flex flex-wrap gap-3 border-t border-[#25231f]/10 pt-6">
+              <div className="rounded-2xl border border-[#25231f]/10 bg-white/65 px-5 py-4">
+                <p className="font-semibold text-[#5b3d82]">Studyhelp</p>
+                <p className="mt-1 text-xs text-[#777168]">Live product</p>
+              </div>
+              <div className="rounded-2xl border border-[#25231f]/10 bg-white/65 px-5 py-4">
+                <p className="font-semibold text-[#25231f]">Next.js · React · Tailwind</p>
+                <p className="mt-1 text-xs text-[#777168]">My core stack</p>
+              </div>
+            </div>
+
+            <a
+              href="https://drive.google.com/file/d/1UGutRaop1QsSejHBbkGF_l4ykm7LlkAO/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 rounded-full bg-[#5b3d82] px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-[#5b3d82]/15 transition hover:-translate-y-0.5 hover:bg-[#493067]"
+            >
+              View my CV
+              <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[27rem] lg:ml-auto">
+            <div aria-hidden="true" className="absolute -right-3 top-7 h-[86%] w-[84%] rounded-[10rem_10rem_2rem_2rem] bg-[#d7c8e5] sm:-right-5 sm:top-9" />
+            <div className="absolute -left-3 bottom-7 h-20 w-20 rounded-full border border-[#d26b48]/60 sm:-left-7 sm:bottom-10 sm:h-28 sm:w-28" />
+            <div className="relative ml-4 aspect-[4/5] overflow-hidden rounded-[10rem_10rem_2rem_2rem] bg-[#25231f] shadow-2xl shadow-[#5b3d82]/15 sm:ml-8">
+              <Image
+                src="/about_img.jpeg"
+                alt="Dosunmu Victor seated for a portrait"
+                fill
+                sizes="(max-width: 1024px) 85vw, 35vw"
+                className="object-cover object-center"
+              />
+            </div>
+            <div className="absolute -bottom-4 right-0 rounded-full border border-white/80 bg-[#fffdf8] px-4 py-3 text-sm font-semibold text-[#25231f] shadow-lg shadow-[#25231f]/10 sm:-right-5 sm:bottom-7">
+              Based in Nigeria
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20 border-t border-[#25231f]/10 pt-10 sm:mt-24 sm:pt-12">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#9a6f54]">The tools behind the work</p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-[-.03em] sm:text-3xl">Technologies I work with</h3>
+            </div>
+            <p className="text-sm text-[#777168]">Frontend · backend · data</p>
+          </div>
+          <div className="space-y-3">
+            <SkillRow items={firstRow} direction="left" />
+            <SkillRow items={secondRow} direction="right" />
+          </div>
         </div>
       </div>
 
-      {/* Custom Animation Styles (Separated and renamed class for clarity) */}
-      <style jsx global>{`
-        @keyframes gradient {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        .animate-gradient-text {
-          animation: gradient 3s ease infinite;
-          background-size: 200% 200%;
-        }
-      `}</style>
     </section>
   );
 }

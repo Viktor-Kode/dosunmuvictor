@@ -1,428 +1,154 @@
-// components/HeroSection.tsx
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { 
-  FiGithub, 
-  FiLinkedin, 
-  FiTwitter, 
-  FiInstagram,
-  FiSun,
-  FiMoon,
-  FiArrowRight,
-} from 'react-icons/fi';
-import { 
-  FaFacebookF, 
-  FaDribbble,
-  FaCode,
-  FaPaintBrush,
-  FaRocket
-} from 'react-icons/fa';
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowDownRight, FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+
+const navigation = [
+  { label: "Work", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function HeroSection() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isClient, setIsClient] = useState(false);
-  const [starPositions, setStarPositions] = useState<Array<{left: number, top: number, duration: number}>>([]);
 
   useEffect(() => {
-    setIsClient(true);
-    
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    
-    // Generate star positions on client side only
-    const stars = Array.from({ length: 20 }, () => ({
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      duration: Math.random() * 3 + 2
-    }));
-    setStarPositions(stars);
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const socialLinks = [
-    { icon: <FiGithub className="w-5 h-5" />, href: "https://github.com/Viktor-Kode", label: "GitHub" },
-    { icon: <FiLinkedin className="w-5 h-5" />, href: "https://www.linkedin.com/in/dosunmu-victor-57430a380", label: "LinkedIn" },
-    { icon: <FiTwitter className="w-5 h-5" />, href: "https://x.com/WEBTOR2?t=bvU4uh4TlGKZSw9h31JSEg&s=09", label: "Twitter" },
-    { icon: <FaFacebookF className="w-5 h-5" />, href: "https://www.facebook.com/share/1D7yMopFAu/", label: "Facebook" },
-    { icon: <FiInstagram className="w-5 h-5" />, href: "https://www.instagram.com/dosunmuvictor16?utm_source=qr&igsh=cDBscjR0bGU1c2s4", label: "Instagram" },
-  ];
-
-  const floatingCards = [
-    { icon: <FaCode className="w-8 h-8" />, title: "Front-end Dev", delay: "0s", color: "from-purple-500 to-pink-500" },
-    { icon: <FaPaintBrush className="w-8 h-8" />, title: "UI/UX Design", delay: "1s", color: "from-cyan-500 to-blue-500" },
-    { icon: <FaRocket className="w-8 h-8" />, title: "Innovation", delay: "2s", color: "from-orange-500 to-red-500" },
-  ];
-
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        
-        {/* Client-side only stars to avoid hydration error */}
-        {isClient && (
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full">
-            {starPositions.map((star, i) => (
-              <div
-                key={i}
-                className="absolute w-px h-px bg-white/10 rounded-full"
-                style={{
-                  left: `${star.left}%`,
-                  top: `${star.top}%`,
-                  animation: `twinkle ${star.duration}s infinite`,
-                }}
-              />
+    <section className="relative min-h-screen overflow-hidden bg-[#f5f1e8] text-[#25231f]">
+      <div aria-hidden="true" className="hero-blob hero-blob-one pointer-events-none absolute -right-32 top-28 h-[28rem] w-[28rem] rounded-full bg-[#e7dfcf] blur-3xl" />
+      <div aria-hidden="true" className="hero-blob hero-blob-two pointer-events-none absolute -bottom-40 -left-32 h-[30rem] w-[30rem] rounded-full bg-[#d7c8e5] blur-3xl" />
+
+      <nav className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-[#25231f]/10 bg-[#f5f1e8]/90 py-3 backdrop-blur-xl" : "bg-transparent py-5 sm:py-7"}`}>
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+          <Link href="/" className="flex items-center gap-3" aria-label="Dosunmu Victor home">
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-[#5b3d82] text-sm font-bold tracking-tight text-white">DV</span>
+            <span className="text-sm font-semibold tracking-wide sm:text-base">Dosunmu Victor<span className="text-[#d26b48]">.</span></span>
+          </Link>
+
+          <div className="hidden items-center gap-9 md:flex">
+            {navigation.map((item) => (
+              <Link key={item.label} href={item.href} className="text-sm font-medium text-[#5a5751] transition-colors hover:text-[#5b3d82]">{item.label}</Link>
             ))}
+            <a href="mailto:hello@dosunmuvictor.com" className="inline-flex items-center gap-2 rounded-full bg-[#25231f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5b3d82]">
+              Let&apos;s talk <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+
+          <button type="button" className="grid h-11 w-11 place-items-center rounded-full border border-[#25231f]/15 md:hidden" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen}>
+            {isMenuOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
+          </button>
+        </div>
+        {isMenuOpen && (
+          <div className="absolute inset-x-0 top-full border-b border-[#25231f]/10 bg-[#f5f1e8] px-5 pb-6 pt-3 shadow-lg md:hidden">
+            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+              {navigation.map((item) => (
+                <Link key={item.label} href={item.href} onClick={() => setIsMenuOpen(false)} className="rounded-xl px-3 py-3 font-medium text-[#5a5751] hover:bg-white/70">{item.label}</Link>
+              ))}
+              <a href="mailto:hello@dosunmuvictor.com" className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#25231f] px-5 py-3 font-semibold text-white">Let&apos;s talk <FiArrowUpRight aria-hidden="true" /></a>
+            </div>
           </div>
         )}
-      </div>
-
-      {/* Mouse Trail Effect - Client-side only */}
-      {isClient && (
-        <div 
-          className="fixed w-96 h-96 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 blur-3xl pointer-events-none z-0 transition-transform duration-100"
-          style={{
-            left: `${mousePosition.x - 192}px`,
-            top: `${mousePosition.y - 192}px`,
-            transform: `scale(${scrolled ? 0.8 : 1})`,
-          }}
-        />
-      )}
-
-      {/* Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled 
-          ? 'py-4 bg-black/80 backdrop-blur-xl shadow-2xl shadow-purple-500/10' 
-          : 'py-6'
-      }`}>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <Link 
-              href="/" 
-              className="relative group"
-            >
-              <div className="flex items-center space-x-2">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-lg blur opacity-75 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="relative bg-black rounded-lg px-4 py-2">
-                    <span className="text-xl font-bold bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">
-                      DV
-                    </span>
-                  </div>
-                </div>
-                <span className="text-lg font-semibold hidden sm:block">
-                  Dosunmu<span className="text-cyan-400">.</span>
-                </span>
-              </div>
-            </Link>
-
-            {/* Desktop Menu & Social Links */}
-            <div className="hidden md:flex items-center space-x-8">
-              <div className="flex items-center space-x-8">
-                {['Projects', 'About', 'Contact'].map((item) => (
-                  <Link
-                    key={item}
-                    href={`#${item.toLowerCase()}`}
-                    className="relative text-gray-300 hover:text-white transition-colors duration-300 group"
-                  >
-                    <span className="relative z-10">{item}</span>
-                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-cyan-500 group-hover:w-full transition-all duration-300" />
-                  </Link>
-                ))}
-              </div>
-
-              <div className="h-6 w-px bg-gray-700" />
-
-              {/* Social Links */}
-              <div className="flex items-center space-x-4">
-                {socialLinks.slice(0, 4).map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 hover:scale-110 transition-all duration-300 group"
-                    aria-label={link.label}
-                  >
-                    <div className="text-gray-400 group-hover:text-white transition-colors duration-300">
-                      {link.icon}
-                    </div>
-                  </a>
-                ))}
-              </div>
-
-             
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden relative w-10 h-10  flex flex-col items-center justify-center group"
-              aria-label="Toggle menu"
-            >
-              <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-1.5' : '-translate-y-1'}`} />
-              <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`} />
-              <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-1'}`} />
-            </button>
-          </div>
-
-          {/* Mobile Menu */}
-          <div className={`md:hidden bg-black  overflow-hidden transition-all duration-500 ${
-            isMenuOpen ? 'max-h-96 mt-6 opacity-100' : 'max-h-0 opacity-0'
-          }`}>
-            <div className="flex flex-col space-y-4 pb-4  w-100 ">
-              {['Work', 'About', 'Services', 'Contact'].map((item) => (
-                <Link
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="text-gray-300 hover:text-white py-2 transition-colors duration-300"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item}
-                </Link>
-              ))}
-              
-              <div className="pt-4 border-t border-gray-800">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-4">
-                    {socialLinks.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 hover:scale-110 transition-transform duration-300"
-                        aria-label={link.label}
-                      >
-                        {link.icon}
-                      </a>
-                    ))}
-                  </div>
-                  
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </nav>
 
-      {/* Hero Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Text Content */}
-          <div className="space-y-8 animate-slide-up">
-            {/* Animated Badge */}
-            <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-full px-4 py-2 backdrop-blur-sm border border-white/10">
-              <span className="w-2 h-2 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full animate-pulse" />
-              <span className="text-sm font-medium">Available for freelance work</span>
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
-              <span className="block text-gray-300">Creating Digital</span>
-              <span className="block bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
-                Experiences
-              </span>
-              <span className="block text-gray-300">That Inspire</span>
-            </h1>
-
-            {/* Description */}
-            <p className="text-xl text-gray-400 max-w-2xl leading-relaxed">
-              I'm <span className="font-semibold text-cyan-400">Dosunmu Victor</span>, a full-stack developer focused on building innovative digital solutions with React, Node.js, Express, and MongoDB.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4">
-              <Link href={"#projects"}>
-              <button className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-full font-semibold overflow-hidden hover:shadow-2xl hover:shadow-purple-500/30 transition-all duration-300 hover:-translate-y-1">
-                <span className="relative z-10 flex items-center space-x-2">
-                  <span>View My Work</span>
-                  <FiArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </button></Link>
-              <Link href={"#contact"}>
-              <button className="px-8 py-4 rounded-full font-semibold border-2 border-white/20 hover:border-cyan-400/50 hover:text-cyan-400 hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-300">
-                Get In Touch
-              </button>
-              </Link>
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 pt-8">
-              {[
-                { number: "20+", label: "Projects" },
-                { number: "2+", label: "Years Experience" },
-                { number: "100%", label: "Client Satisfaction" },
-              ].map((stat, index) => (
-                <div 
-                  key={stat.label}
-                  className="text-center p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-cyan-400/30 transition-all duration-300 hover:-translate-y-1"
-                >
-                  <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                    {stat.number}
-                  </div>
-                  <div className="text-sm text-gray-400 mt-1">{stat.label}</div>
-                </div>
-              ))}
-            </div>
+      <div className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:grid-cols-[1.08fr_.92fr] lg:gap-8 lg:px-12 lg:pt-28">
+        <div className="relative z-10 max-w-2xl py-8 sm:py-12">
+          <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-[#5b3d82]/15 bg-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5b3d82] sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-[#d26b48]" />
+            Full-stack developer · Nigeria
           </div>
-
-          {/* Right Column - Visual Content */}
-          <div className="relative lg:min-h-[600px] flex items-center justify-center">
-            {/* Floating Cards */}
-            {floatingCards.map((card, index) => (
-              <div
-                key={index}
-                className={`absolute w-32 h-40 rounded-2xl backdrop-blur-sm border border-white/10 p-6 flex flex-col items-center justify-center hover:scale-110 hover:shadow-2xl transition-all duration-500 animate-float ${
-                  index === 0 ? 'top-0 left-0 lg:top-10 lg:left-10' :
-                  index === 1 ? 'top-0 right-0 lg:top-20 lg:right-10' :
-                  'bottom-0 left-1/2 transform -translate-x-1/2 lg:bottom-20 lg:left-auto lg:right-20'
-                }`}
-                style={{ animationDelay: card.delay }}
-              >
-                <div className={`mb-4 p-3 rounded-full bg-gradient-to-r ${card.color} shadow-lg`}>
-                  {card.icon}
-                </div>
-                <h3 className="font-semibold text-center">{card.title}</h3>
-                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-2xl" />
+          <h1 className="hero-reveal max-w-[14ch] text-[3.25rem] font-semibold leading-[.98] tracking-[-.065em] sm:text-7xl lg:text-[5.2rem]" style={{ animationDelay: "120ms" }}>
+            I build websites and web apps for <span className="text-[#5b3d82]">small businesses.</span>
+          </h1>
+          <p className="hero-reveal mt-7 max-w-xl text-base leading-7 text-[#6c6860] sm:mt-8 sm:text-lg sm:leading-8" style={{ animationDelay: "280ms" }}>
+            Fast, mobile-first and delivered on a live link. Full-stack developer working with Next.js, React and Tailwind, based in Nigeria.
+          </p>
+          <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3 sm:mt-10" style={{ animationDelay: "440ms" }}>
+            <Link href="#projects" className="group inline-flex items-center gap-3 rounded-full bg-[#5b3d82] px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-[#5b3d82]/15 transition hover:-translate-y-0.5 hover:bg-[#493067]">
+              Explore my work <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </Link>
+            <Link href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[#25231f]/15 px-6 py-4 text-sm font-semibold text-[#25231f] transition hover:border-[#d26b48] hover:text-[#b45132]">
+              Get in touch <FiArrowDownRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-[#25231f]/10 pt-6 sm:mt-16">
+            {[
+              { value: "Studyhelp", label: "Live product" },
+              { value: "24 hours", label: "Reply within" },
+              { value: "Next.js · React · Tailwind", label: "Full-stack toolkit" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <p className="text-lg font-semibold tracking-tight text-[#25231f]">{stat.value}</p>
+                <p className="mt-1 text-xs font-medium text-[#888278]">{stat.label}</p>
               </div>
             ))}
-
-            {/* Main Avatar */}
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
-              {/* Glow Effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full blur-2xl opacity-30 animate-pulse" />
-              
-              {/* Avatar Ring */}
-              <div className="absolute inset-0 rounded-full border-4 border-transparent bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 p-1 animate-spin-slow">
-                <div className="w-full h-full rounded-full bg-black" />
-              </div>
-              
-              {/* Avatar Content */}
-              <div className="absolute inset-4 rounded-full bg-gradient-to-br from-gray-900 to-black flex items-center justify-center overflow-hidden">
-                {/* Animated Grid Pattern - Fixed to avoid hydration errors */}
-                <div className="absolute inset-0 opacity-10">
-                  <div className="grid grid-cols-10 grid-rows-10 w-full h-full">
-                    {Array.from({ length: 10 }).map((_, col) => (
-                      <div 
-                        key={`col-${col}`}
-                        className="border-r border-cyan-500/30"
-                        style={{ gridColumn: `${col + 1} / span 1` }}
-                      />
-                    ))}
-                    {Array.from({ length: 10 }).map((_, row) => (
-                      <div 
-                        key={`row-${row}`}
-                        className="border-b border-purple-500/30"
-                        style={{ gridRow: `${row + 1} / span 1` }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                
-                {/* Initials */}
-                <div className="relative z-10">
-                  <div className="text-7xl sm:text-8xl lg:text-9xl font-bold bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 bg-clip-text text-transparent">
-                    DV
-                  </div>
-                  <div className="text-center mt-4 text-gray-400 font-semibold">
-                    Dosunmu Victor
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
+        </div>
+
+        <div className="hero-photo-float relative mx-auto w-full max-w-[34rem] lg:ml-auto lg:mr-0">
+          <div className="absolute -right-3 top-8 h-[78%] w-[82%] rounded-[11rem_11rem_2rem_2rem] bg-[#d7c8e5] sm:-right-5 sm:top-10" />
+          <div className="absolute -left-3 bottom-7 h-24 w-24 rounded-full border border-[#d26b48]/50 sm:-left-8 sm:bottom-12 sm:h-32 sm:w-32" />
+          <div className="relative ml-4 aspect-[4/4.7] overflow-hidden rounded-[11rem_11rem_2rem_2rem] bg-[#d9c5df] shadow-2xl shadow-[#5b3d82]/15 sm:ml-8">
+            <Image src="/victorimg.jpeg" alt="Dosunmu Victor smiling in a checkered shirt" fill priority sizes="(max-width: 1024px) 90vw, 42vw" className="object-cover object-[center_28%]" />
+          </div>
+          <div className="absolute -bottom-5 right-0 flex items-center gap-3 rounded-full border border-white/70 bg-[#fffdf8] px-4 py-3 shadow-xl shadow-[#25231f]/10 sm:-right-5 sm:bottom-8 sm:px-5 sm:py-4">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
+            <p className="text-sm font-semibold text-[#25231f]">Available for new projects</p>
+          </div>
+          <span className="absolute -right-1 top-4 hidden -rotate-6 rounded-full bg-[#d26b48] px-4 py-2 text-xs font-semibold uppercase tracking-[.12em] text-white shadow-lg sm:block">Based in Nigeria</span>
         </div>
       </div>
-
-      {/* Scroll Indicator - Client-side only */}
-      {isClient && (
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
-          <div className="flex flex-col items-center space-y-2">
-            <span className="text-sm text-gray-400">Scroll to explore</span>
-            <div className="relative">
-              <div className="w-px h-12 bg-gradient-to-b from-purple-500 via-transparent to-transparent" />
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3 h-3">
-                <div className="w-full h-full bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full animate-ping opacity-75" />
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Custom CSS for animations */}
       <style jsx global>{`
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-20px);
-          }
+        .hero-blob {
+          opacity: 0.35;
+          filter: blur(80px);
+          animation: hero-drift 18s ease-in-out infinite alternate;
+          will-change: transform;
         }
-        
-        @keyframes gradient {
-          0%, 100% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
+
+        .hero-blob-two {
+          animation-delay: -9s;
+          animation-duration: 20s;
         }
-        
-        @keyframes twinkle {
-          0%, 100% {
-            opacity: 0.1;
-          }
-          50% {
-            opacity: 0.3;
-          }
+
+        .hero-reveal {
+          opacity: 0;
+          animation: hero-fade-in 650ms ease-out forwards;
         }
-        
-        @keyframes slide-up {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
+
+        .hero-photo-float {
+          animation: hero-photo-float 9s ease-in-out infinite;
+        }
+
+        @keyframes hero-drift {
+          from { transform: translate3d(0, 0, 0) scale(1); }
+          to { transform: translate3d(40px, -30px, 0) scale(1.1); }
+        }
+
+        @keyframes hero-fade-in {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes hero-photo-float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-8px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-blob, .hero-reveal, .hero-photo-float {
+            animation: none;
             opacity: 1;
-            transform: translateY(0);
+            transform: none;
           }
-        }
-        
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-        
-        .animate-gradient {
-          animation: gradient 3s ease infinite;
-        }
-        
-        .animate-slide-up {
-          animation: slide-up 1s ease-out;
-        }
-        
-        .animate-spin-slow {
-          animation: spin 20s linear infinite;
         }
       `}</style>
     </section>
